@@ -1,0 +1,33 @@
+{
+  "name": "@packrift/poly-bag-mil-selector",
+  "version": "0.1.0",
+  "description": "A small dependency-free selector for choosing 2, 4, or 6 mil poly bag thickness.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "packaging",
+    "poly-bags",
+    "mil-thickness",
+    "shipping-supplies",
+    "ecommerce",
+    "fulfillment"
+  ],
+  "homepage": "https://packrift.com/pages/poly-bag-thickness-selector",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Packrift/poly-bag-mil-selector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Packrift/poly-bag-mil-selector/issues"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

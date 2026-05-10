@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Packrift Poly Bag Mil Selector</title>
+    <meta
+      name="description"
+      content="A lightweight 2, 4, and 6 mil poly bag thickness selector from the @packrift/poly-bag-mil-selector package."
+    >
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17202a;
+        --muted: #5d6b78;
+        --line: #d9e1e8;
+        --panel: #f7f9fb;
+        --accent: #0b6b58;
+        --accent-strong: #064b40;
+        --warn: #8a5300;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--white);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: var(--accent-strong);
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 48px;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: end;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 4rem;
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      header p {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .package-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.65fr);
+        gap: 28px;
+        align-items: start;
+        padding-top: 28px;
+      }
+
+      .selector,
+      .result,
+      .details {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .selector {
+        padding: 22px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      select {
+        min-height: 44px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--white);
+        color: var(--ink);
+        font: inherit;
+        padding: 0 12px;
+      }
+
+      button {
+        min-height: 44px;
+        margin-top: 18px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--accent);
+        color: var(--white);
+        font: inherit;
+        font-weight: 700;
+        padding: 0 18px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--accent-strong);
+      }
+
+      .result {
+        overflow: hidden;
+      }
+
+      .result-top {
+        padding: 24px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .mil-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 88px;
+        min-height: 88px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--white);
+        font-size: 1.35rem;
+        font-weight: 800;
+      }
+
+      .result h2,
+      .details h2 {
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+
+      .format {
+        margin: 12px 0 0;
+        color: var(--muted);
+      }
+
+      .result-body {
+        padding: 20px 24px 24px;
+      }
+
+      ul {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 7px;
+      }
+
+      .scale {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .scale div {
+        min-height: 74px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px;
+        background: var(--white);
+      }
+
+      .scale strong {
+        display: block;
+        font-size: 1.1rem;
+      }
+
+      .scale span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+
+      .details {
+        grid-column: 1 / -1;
+        padding: 22px;
+        background: var(--panel);
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .details-grid section {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .details-grid p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--white);
+        text-decoration: none;
+      }
+
+      footer {
+        padding-top: 24px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 760px) {
+        header,
+        main,
+        .field-grid,
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2.35rem;
+        }
+
+        .package-link {
+          justify-self: start;
+        }
+
+        .label-row {
+          align-items: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <h1>Poly Bag Mil Selector</h1>
+          <p>
+            Choose a practical 2 mil, 4 mil, or 6 mil+ poly bag path from product type,
+            item weight, edge risk, closure, and special requirements.
+          </p>
+        </div>
+        <a class="package-link" href="https://github.com/Packrift/poly-bag-mil-selector">GitHub repo</a>
+      </header>
+
+      <main>
+        <form class="selector" id="selector-form">
+          <div class="field-grid">
+            <label>
+              Product type
+              <select name="productType">
+                <option value="apparel">Apparel or soft goods</option>
+                <option value="documents">Documents</option>
+                <option value="hardware">Hardware or parts</option>
+                <option value="food-service">Food service item</option>
+                <option value="electronics">Electronics</option>
+                <option value="heavy-abrasive">Heavy or abrasive item</option>
+                <option value="miscellaneous">Miscellaneous</option>
+              </select>
+            </label>
+
+            <label>
+              Item weight
+              <select name="itemWeight">
+                <option value="under-1-lb">Under 1 lb</option>
+                <option value="1-5-lb">1 to 5 lb</option>
+                <option value="5-10-lb">5 to 10 lb</option>
+                <option value="10-plus-lb">10+ lb</option>
+              </select>
+            </label>
+
+            <label>
+              Edges
+              <select name="edgeProfile">
+                <option value="soft">Soft</option>
+                <option value="some-edges">Some edges</option>
+                <option value="sharp-abrasive">Sharp or abrasive</option>
+              </select>
+            </label>
+
+            <label>
+              Closure
+              <select name="closure">
+                <option value="open-top">Open top</option>
+                <option value="reclosable">Reclosable</option>
+                <option value="self-seal">Self-seal</option>
+                <option value="tie-heat-seal">Tie or heat seal</option>
+              </select>
+            </label>
+
+            <label>
+              Special requirement
+              <select name="specialRequirement">
+                <option value="none">None</option>
+                <option value="suffocation-warning">Suffocation warning</option>
+                <option value="anti-static">Anti-static</option>
+                <option value="clear-visibility">Clear visibility</option>
+                <option value="heavy-duty-storage">Heavy-duty storage</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit">Choose bag thickness</button>
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <div class="result-top">
+            <div class="label-row">
+              <div>
+                <h2>Recommended bag path</h2>
+                <p class="format" id="format">Self-seal poly bag</p>
+              </div>
+              <div class="mil-badge" id="mil">2 mil</div>
+            </div>
+            <div class="scale" aria-label="Mil thickness scale">
+              <div><strong>2 mil</strong><span>Light goods</span></div>
+              <div><strong>4 mil</strong><span>Parts and edges</span></div>
+              <div><strong>6 mil+</strong><span>Heavy duty</span></div>
+            </div>
+          </div>
+          <div class="result-body">
+            <strong>Why this fits</strong>
+            <ul id="reasons"></ul>
+          </div>
+        </aside>
+
+        <section class="details">
+          <h2>What the package returns</h2>
+          <div class="details-grid">
+            <section>
+              <strong>Thickness</strong>
+              <p>2 mil for light products, 4 mil for moderate handling, and 6 mil+ for heavy or abrasive contents.</p>
+            </section>
+            <section>
+              <strong>Format</strong>
+              <p>Open-top, self-seal, reclosable, heat-seal, anti-static, suffocation-warning, or storage-oriented guidance.</p>
+            </section>
+            <section>
+              <strong>Size-up notes</strong>
+              <p>Extra guidance for sharp corners, repeated handling, heavy weight, storage, and compliance-sensitive uses.</p>
+            </section>
+          </div>
+          <div class="links">
+            <a href="https://packrift.com/pages/poly-bag-thickness-selector">Packrift thickness selector</a>
+            <a href="https://packrift.com/pages/poly-bags-guide">Packrift poly bags guide</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Practical selector logic for @packrift/poly-bag-mil-selector. Confirm product-specific,
+        food-contact, and static-control requirements before ordering.
+      </footer>
+    </div>
+
+    <script>
+      const scores = {
+        productType: {
+          apparel: 0,
+          documents: 0,
+          "food-service": 1,
+          electronics: 1,
+          hardware: 2,
+          "heavy-abrasive": 3,
+          miscellaneous: 0
+        },
+        itemWeight: {
+          "under-1-lb": 0,
+          "1-5-lb": 1,
+          "5-10-lb": 2,
+          "10-plus-lb": 3
+        },
+        edgeProfile: {
+          soft: 0,
+          "some-edges": 1,
+          "sharp-abrasive": 3
+        }
+      };
+
+      const closureLabels = {
+        "open-top": "open-top poly bag",
+        reclosable: "reclosable poly bag",
+        "self-seal": "self-seal poly bag",
+        "tie-heat-seal": "tie or heat-seal poly bag"
+      };
+
+      const form = document.querySelector("#selector-form");
+      const milNode = document.querySelector("#mil");
+      const formatNode = document.querySelector("#format");
+      const reasonsNode = document.querySelector("#reasons");
+
+      function chooseMil(score) {
+        if (score >= 5) return 6;
+        if (score >= 2) return 4;
+        return 2;
+      }
+
+      function chooseFormat(values) {
+        if (values.specialRequirement === "anti-static") return "anti-static poly bag";
+        if (values.specialRequirement === "suffocation-warning") return "suffocation-warning poly bag";
+        if (values.specialRequirement === "heavy-duty-storage") return "heavy-duty storage poly bag";
+        return closureLabels[values.closure];
+      }
+
+      function reasonsFor(values, mil) {
+        const reasons = [];
+        if (mil === 2) {
+          reasons.push("Light contents with soft edges usually do not need extra plastic thickness.");
+        }
+        if (mil === 4) {
+          reasons.push("Moderate weight, parts, or some edges need more puncture resistance than light bags.");
+        }
+        if (mil === 6) {
+          reasons.push("Heavy, sharp, abrasive, or storage-heavy contents justify stepping into heavy-duty bags.");
+        }
+        if (values.productType === "electronics") {
+          reasons.push("Electronics may need anti-static material even when the base thickness is lower.");
+        }
+        if (values.specialRequirement === "suffocation-warning") {
+          reasons.push("Outbound ecommerce use may require a printed suffocation warning.");
+        }
+        if (values.closure === "reclosable") {
+          reasons.push("Reclosable bags fit workflows where items are opened, inspected, returned, or reused.");
+        }
+        return reasons;
+      }
+
+      function updateResult() {
+        const values = Object.fromEntries(new FormData(form).entries());
+        let score =
+          scores.productType[values.productType] +
+          scores.itemWeight[values.itemWeight] +
+          scores.edgeProfile[values.edgeProfile];
+
+        if (values.closure === "tie-heat-seal") score += 1;
+        if (values.specialRequirement === "heavy-duty-storage") score += 2;
+        if (values.specialRequirement === "clear-visibility") score = Math.max(0, score - 1);
+
+        const mil = chooseMil(score);
+        milNode.textContent = mil === 6 ? "6 mil+" : `${mil} mil`;
+        formatNode.textContent = chooseFormat(values);
+        reasonsNode.replaceChildren(
+          ...reasonsFor(values, mil).map((reason) => {
+            const item = document.createElement("li");
+            item.textContent = reason;
+            return item;
+          })
+        );
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        updateResult();
+      });
+
+      form.addEventListener("change", updateResult);
+      updateResult();
+    </script>
+  </body>
+</html>
