@@ -118,6 +118,10 @@ The test suite uses the built-in `node:test` runner and has no package dependenc
 
 This package provides practical selection guidance. Confirm regulatory, food-contact, static-control, and product-specific requirements before placing a production order.
 
+## Guides
+
+- [Poly bag selection workflows](docs/poly-bag-selection-workflows.md)
+
 ## License
 
 MIT
